@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #09090b;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom grain overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Vinyl spin animation */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: vinyl-spin 12s linear infinite;
+}
+
+.animate-vinyl-paused {
+  animation: vinyl-spin 12s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Aura pulse */
+@keyframes aura-drift {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(18px, -14px) scale(1.08);
+  }
+  66% {
+    transform: translate(-14px, 12px) scale(0.95);
+  }
+}
+
+.animate-aura {
+  animation: aura-drift 10s ease-in-out infinite;
+}
+
+.animate-aura-slow {
+  animation: aura-drift 15s ease-in-out infinite reverse;
+}
+
+/* Equalizer bars */
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bounce 0.65s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-bounce 0.48s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  animation: eq-bounce 0.72s ease-in-out 0.28s infinite;
+}
+.animate-eq-4 {
+  animation: eq-bounce 0.55s ease-in-out 0.08s infinite;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
