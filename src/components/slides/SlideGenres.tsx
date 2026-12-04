@@ -94,7 +94,7 @@ export function SlideGenres({ data }: SlideProps) {
         transition={{ delay: 0.7 }}
         className="relative z-10 text-xs font-mono text-zinc-400"
       >
-        Synthesized from Last.fm community genre tags across your top artists
+        {data.genreSourceLabel}
       </motion.div>
     </div>
   );

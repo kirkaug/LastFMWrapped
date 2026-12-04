@@ -160,7 +160,11 @@ export async function renderWrappedCardBlob(
   // 2. Top Header
   ctx.fillStyle = theme.accent;
   ctx.font = '700 28px "Space Mono", monospace';
-  ctx.fillText(`LAST.FM WRAPPED  •  ${data.timeframe.shortLabel.toUpperCase()}`, pad, isStory ? 120 : 96);
+  ctx.fillText(
+    `${data.serviceLabel.toUpperCase()} WRAPPED  •  ${data.timeframe.shortLabel.toUpperCase()}`,
+    pad,
+    isStory ? 120 : 96
+  );
 
   ctx.fillStyle = theme.text;
   ctx.font = '800 68px "Bricolage Grotesque", sans-serif';
@@ -218,7 +222,7 @@ export async function renderWrappedCardBlob(
     ctx.fillStyle = theme.muted;
     ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(
-      `${data.totalScrobbles.toLocaleString()} scrobbles • ${data.timeAnalytics.longestStreak.days}d streak`,
+      `${data.totalScrobbles.toLocaleString()} ${data.playUnit} • ${data.timeAnalytics.longestStreak.days}d streak`,
       statsX,
       heroY + 314
     );
@@ -346,9 +350,9 @@ export async function renderWrappedCardBlob(
   // 6. Footer Signature
   ctx.fillStyle = theme.muted;
   ctx.font = '700 24px "Space Mono", monospace';
-  ctx.fillText('LASTFM-WRAPPED', pad, height - 64);
+  ctx.fillText(`${data.serviceLabel.toUpperCase()}-WRAPPED`, pad, height - 64);
 
-  const rightLabel = `${data.totalScrobbles.toLocaleString()} SCROBBLES`;
+  const rightLabel = `${data.totalScrobbles.toLocaleString()} ${data.playUnit.toUpperCase()}`;
   const rightW = ctx.measureText(rightLabel).width;
   ctx.fillText(rightLabel, width - pad - rightW, height - 64);
 
@@ -369,7 +373,9 @@ export async function downloadWrappedCard(
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `lastfm-wrapped-${data.user.username}-${data.timeframe.shortLabel.toLowerCase()}-${themeId}.png`;
+  const safeService = data.service.replace(/[^a-z0-9_-]/gi, '');
+  const safeUser = data.user.username.replace(/[^a-z0-9_-]/gi, '_') || 'wrapped';
+  a.download = `${safeService}-wrapped-${safeUser}-${data.timeframe.shortLabel.toLowerCase()}-${themeId}.png`;
   document.body.appendChild(a);
   a.click();
   a.remove();

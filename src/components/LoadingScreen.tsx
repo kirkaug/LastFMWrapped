@@ -4,6 +4,8 @@ import type { LoadProgress } from '../types/wrapped';
 
 interface LoadingScreenProps {
   username: string;
+  serviceName: string;
+  playUnit: string;
   timeframeLabel: string;
   progress: LoadProgress;
   onSkipDeepScan: () => void;
@@ -11,6 +13,8 @@ interface LoadingScreenProps {
 
 export function LoadingScreen({
   username,
+  serviceName,
+  playUnit,
   timeframeLabel,
   progress,
   onSkipDeepScan,
@@ -36,7 +40,7 @@ export function LoadingScreen({
 
         <div className="space-y-1.5">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#ccff00]">
-            Building {timeframeLabel}
+            {serviceName} • {timeframeLabel}
           </p>
           <h2 className="font-display font-extrabold text-3xl tracking-tight">
             Unwrapping @{username}
@@ -67,7 +71,7 @@ export function LoadingScreen({
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/18 border border-white/15 text-xs font-semibold text-zinc-200 transition cursor-pointer"
           >
             <FastForward className="w-3.5 h-3.5 text-[#ccff00]" />
-            <span>Generate now with loaded scrobbles</span>
+            <span>Generate now with loaded {playUnit}</span>
           </button>
         )}
       </motion.div>

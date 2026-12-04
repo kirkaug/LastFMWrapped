@@ -34,7 +34,7 @@ export function SlideIntro({ data }: SlideProps) {
       >
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 border border-white/15 backdrop-blur-md text-xs font-mono uppercase tracking-widest text-[#ccff00]">
           <Sparkles className="w-3.5 h-3.5" />
-          Last.fm Wrapped
+          {data.serviceLabel} Wrapped
         </span>
         {data.isDemo && (
           <span className="px-2.5 py-1 rounded-full bg-[#ff4d8d]/25 border border-[#ff4d8d]/40 text-[11px] font-mono text-pink-200">
@@ -85,7 +85,7 @@ export function SlideIntro({ data }: SlideProps) {
         >
           Every late-night replay, every new obsession, every streak—distilled from{' '}
           <span className="font-bold text-white">
-            {data.totalScrobbles.toLocaleString()} scrobbles
+            {data.totalScrobbles.toLocaleString()} {data.playUnit}
           </span>
           .
         </motion.p>

@@ -69,7 +69,7 @@ export function SlideRhythm({ data }: SlideProps) {
                   initial={{ height: 0 }}
                   animate={{ height: `${pct}%` }}
                   transition={{ delay: 0.25 + hour * 0.02, duration: 0.45, ease: 'easeOut' }}
-                  title={`${hour}:00 — ${count} scrobbles`}
+                  title={`${hour}:00 — ${count} ${data.playUnit}`}
                   className={`flex-1 rounded-t-sm ${
                     isPeak
                       ? 'bg-[#ccff00] shadow-[0_0_12px_rgba(204,255,0,0.75)]'

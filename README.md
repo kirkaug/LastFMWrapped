@@ -1,11 +1,23 @@
-# Last.fm Wrapped
+# Scrobble Wrapped
 
-A Spotify Wrapped-style audiovisual web app built with **Vite + React + TypeScript + Tailwind CSS + Framer Motion**, powered by the **Last.fm API** and **iTunes Search API** (for 30-second audio previews and high-resolution artwork).
+A Spotify Wrapped-style audiovisual web app built with **Vite + React + TypeScript + Tailwind CSS + Framer Motion**, supporting **Last.fm**, **ListenBrainz**, **Libre.fm**, **custom GNU FM / AudioScrobbler 2.0 servers**, and **local listening history imports**, enriched with 30-second audio previews and high-resolution artwork via the **iTunes Search API** & **MusicBrainz**.
+
+## Supported Services
+
+- **Last.fm**: Official AudioScrobbler 2.0 API (requires a Last.fm API key or `VITE_LASTFM_API_KEY`).
+- **ListenBrainz**: Native public REST API (`api.listenbrainz.org`) — **no API key required**, supports precomputed Year in Music stats, Spark charts, and full timestamp-bounded listen history.
+- **Libre.fm**: Public AudioScrobbler 2.0 API (`libre.fm/2.0/`) — **no API key required**.
+- **Custom GNU FM / AudioScrobbler 2.0 URL**: Connect any self-hosted GNU FM or Last.fm-compatible server with CORS enabled (optional API key).
+- **Local File Import**: 100% client-side parsing with zero uploads — drag & drop multiple files at once:
+  - Spotify Extended Streaming History (`Streaming_History_Audio_*.json`) with exact listening duration (`ms_played`)
+  - Spotify Account Data (`StreamingHistory_music_*.json`)
+  - ListenBrainz JSON / JSONL exports
+  - Last.fm / Libre.fm CSV exports (with or without headers)
 
 ## Features
 
-- **Live Last.fm Data + Instant Demo Mode**: Enter any public Last.fm username and API key, or click **Preview Demo** to explore immediately with real 30-second track previews and cover art.
-- **Custom Year & Timeframe Picker**: Explore exact calendar years (`2026`, `2025`, `2024`, `2023`) via full scrobble history aggregation, or Last.fm rolling windows (`Last 12 Months`, `Last 6 Months`, `Last 90 Days`, `All Time`).
+- **Instant Demo Mode**: Click **Preview Demo** to explore immediately with real 30-second track previews and cover art.
+- **Custom Year & Timeframe Picker**: Explore exact calendar years (`2026`, `2025`, `2024`, `2023`) or rolling windows (`Last 12 Months`, `Last 6 Months`, `Last 90 Days`, `All Time`).
 - **10 Animated Story Slides**:
   1. Kinetic Cover Intro
   2. Total Minutes, Hours, Days & Discovery Counts
@@ -25,7 +37,7 @@ npm install
 npm run dev
 ```
 
-### Optional Environment Variable
+### Optional Environment Variable (Last.fm)
 
 To pre-configure a Last.fm API key so users don't need to enter one in the UI, copy `.env.example` to `.env` and set:
 

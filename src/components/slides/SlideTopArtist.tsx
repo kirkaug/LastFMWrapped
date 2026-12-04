@@ -107,7 +107,7 @@ export function SlideTopArtist({
             <span className="font-display font-extrabold text-2xl text-[#ccff00]">
               <CountUp value={artist.playcount} />
             </span>
-            <span className="text-xs font-mono text-zinc-200 ml-1.5">scrobbles</span>
+            <span className="text-xs font-mono text-zinc-200 ml-1.5">{data.playUnit}</span>
           </div>
           {artist.topTrackName && (
             <div className="px-4 py-2 rounded-2xl bg-black/50 border border-white/15 backdrop-blur-md text-left max-w-[190px]">

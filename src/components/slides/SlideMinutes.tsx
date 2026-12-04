@@ -64,7 +64,10 @@ export function SlideMinutes({ data }: SlideProps) {
             That&apos;s{' '}
             <strong className="text-black">{data.totalHours.toLocaleString()} hours</strong> ({data.totalDays}{' '}
             non-stop days) across{' '}
-            <strong className="text-black">{data.totalScrobbles.toLocaleString()} scrobbles</strong>.
+            <strong className="text-black">
+              {data.totalScrobbles.toLocaleString()} {data.playUnit}
+            </strong>
+            .
           </p>
         </motion.div>
 

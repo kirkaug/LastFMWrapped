@@ -111,7 +111,11 @@ export function normalizeGenreName(raw: string): string | null {
 
   return cleaned
     .split(/[\s-]+/)
-    .map((w) => (w.length ? w[0].toUpperCase() + w.slice(1) : w))
+    .map((w) => {
+      if (w === 'r&b') return 'R&B';
+      if (w === 'edm' || w === 'idm' || w === 'ebm' || w === 'dnb') return w.toUpperCase();
+      return w.length ? w[0].toUpperCase() + w.slice(1) : w;
+    })
     .join(cleaned.includes('-') ? '-' : ' ');
 }
 

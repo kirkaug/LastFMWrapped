@@ -151,6 +151,10 @@ function buildBaseDemoData(timeframe: TimeframeOption): WrappedData {
 
   return {
     isDemo: true,
+    service: 'lastfm',
+    serviceLabel: 'Last.fm',
+    playUnit: 'scrobbles',
+    genreSourceLabel: 'Synthesized from community genre tags across your top artists',
     timeframe,
     user: {
       username: 'aurora_waves',

@@ -36,8 +36,8 @@ export function SlideSummaryCard({ data, onRestart, onBackToHome }: SlideSummary
 
   const handleCopyText = async () => {
     const lines = [
-      `🎧 @${data.user.username}'s ${data.timeframe.label} (Last.fm Wrapped)`,
-      `⏱️ ${data.totalMinutes.toLocaleString()} minutes (${data.totalScrobbles.toLocaleString()} scrobbles)`,
+      `🎧 @${data.user.username}'s ${data.timeframe.label} (${data.serviceLabel} Wrapped)`,
+      `⏱️ ${data.totalMinutes.toLocaleString()} minutes (${data.totalScrobbles.toLocaleString()} ${data.playUnit})`,
       `👑 Top Artists: ${data.topArtists
         .slice(0, 5)
         .map((a) => a.name)
@@ -115,7 +115,7 @@ export function SlideSummaryCard({ data, onRestart, onBackToHome }: SlideSummary
                 className="text-[10px] font-mono font-bold uppercase tracking-widest"
                 style={{ color: activeTheme.accent }}
               >
-                Last.fm Wrapped • {data.timeframe.shortLabel}
+                {data.serviceLabel} Wrapped • {data.timeframe.shortLabel}
               </div>
               <div className="font-display font-extrabold text-xl leading-tight">
                 @{data.user.username}

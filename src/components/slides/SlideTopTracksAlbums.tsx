@@ -158,7 +158,7 @@ export function SlideTopTracksAlbums({
                   <div className="text-xs font-mono font-bold text-[#00f5d4]">
                     {album.playcount.toLocaleString()}
                   </div>
-                  <div className="text-[10px] font-mono text-zinc-500">scrobbles</div>
+                  <div className="text-[10px] font-mono text-zinc-500">{data.playUnit}</div>
                 </div>
               </motion.div>
             ))}
