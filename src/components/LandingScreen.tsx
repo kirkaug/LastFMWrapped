@@ -234,7 +234,7 @@ export function LandingScreen({
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 text-[#00f5d4] hover:underline"
                       >
-                        Get free key <ExternalLink className="w-3 h-3" />
+                        Get API key <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
                   </div>

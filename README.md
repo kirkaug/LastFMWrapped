@@ -33,7 +33,7 @@ To pre-configure a Last.fm API key so users don't need to enter one in the UI, c
 VITE_LASTFM_API_KEY=your_32_char_api_key
 ```
 
-You can create a free Last.fm API account at https://www.last.fm/api/account/create.
+You can create a Last.fm API account at https://www.last.fm/api/account/create.
 
 ## Production Build
 

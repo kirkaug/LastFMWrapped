@@ -64,7 +64,7 @@ async function lastFmFetch<T>(
       throw new Error(`Last.fm user "${params.user ?? ''}" was not found. Double-check the spelling.`);
     }
     if (code === 10) {
-      throw new Error('Invalid Last.fm API key. Check your key or generate one free at last.fm/api/account/create.');
+      throw new Error('Invalid Last.fm API key. Check your key or create an API account at last.fm/api/account/create.');
     }
     if (code === 17) {
       throw new Error('This Last.fm profile has private listening history. Make recent tracks public in Last.fm privacy settings.');

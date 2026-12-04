@@ -46,7 +46,7 @@ export default function App() {
   ) => {
     const effectiveKey = enteredKey.trim() || ENV_API_KEY || savedApiKey;
     if (!effectiveKey) {
-      setError('Please enter your free Last.fm API key (or try Preview Demo!).');
+      setError('Please enter your Last.fm API key (or try Preview Demo!).');
       return;
     }
 
